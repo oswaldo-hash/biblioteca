@@ -1,0 +1,48 @@
+:root {
+    --inst-blue: #003366;
+    --inst-red: #cc0000;
+    --inst-white: #ffffff;
+    --inst-light: #f4f6f9;
+}
+
+body {
+    background-color: var(--inst-light);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Customizing Bootstrap */
+.bg-primary { background-color: var(--inst-blue) !important; }
+.btn-primary { background-color: var(--inst-blue); border-color: var(--inst-blue); }
+.btn-primary:hover { background-color: #002244; border-color: #002244; }
+.text-primary { color: var(--inst-blue) !important; }
+
+.btn-danger { background-color: var(--inst-red); border-color: var(--inst-red); }
+.btn-danger:hover { background-color: #a30000; border-color: #a30000; }
+.text-danger { color: var(--inst-red) !important; }
+
+.navbar-custom { background-color: var(--inst-blue); }
+.navbar-custom .navbar-brand, .navbar-custom .nav-link { color: var(--inst-white); }
+.navbar-custom .nav-link:hover { color: #d1d1d1; }
+
+.card-header-custom { background-color: var(--inst-blue); color: var(--inst-white); }
+
+.login-container { max-width: 400px; margin: 80px auto; }
+.login-card { border-top: 5px solid var(--inst-red); box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-radius: 8px;}
+
+/* Sidebar */
+.sidebar {
+    min-height: calc(100vh - 56px);
+    background-color: var(--inst-white);
+    border-right: 1px solid #dee2e6;
+    padding: 0;
+}
+.sidebar .nav-link {
+    color: #333; padding: 15px 20px; border-bottom: 1px solid #f8f9fa; font-weight: 500;
+}
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    background-color: var(--inst-light); color: var(--inst-blue); border-left: 4px solid var(--inst-red);
+}
+
+/* Utils */
+.content-wrapper { padding: 20px; }
+.page-title { color: var(--inst-blue); font-weight: 700; margin-bottom: 20px; border-bottom: 2px solid var(--inst-red); padding-bottom: 10px; display: inline-block; }
