@@ -11,20 +11,83 @@ class LibrarianController {
         $libros = $pdo->query("SELECT l.*, c.nombre as categoria FROM libros l LEFT JOIN categorias c ON l.categoria_id = c.id")->fetchAll();
         $categorias = $pdo->query("SELECT * FROM categorias")->fetchAll();
         
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action_type']) && $_POST['action_type'] == 'create_book') {
-            $titulo = $_POST['titulo'];
-            $isbn = $_POST['isbn'];
-            $anio = $_POST['anio'];
-            $categoria_id = $_POST['categoria_id'];
-            $copias = $_POST['copias'];
-            
-            $stmt = $pdo->prepare("INSERT INTO libros (titulo, isbn, anio_publicacion, categoria_id, copias_totales) VALUES (?, ?, ?, ?, ?)");
-            $stmt->execute([$titulo, $isbn, $anio, $categoria_id, $copias]);
-            header("Location: index.php?action=librarian_books");
-            exit;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action_type'])) {
+            if ($_POST['action_type'] == 'create_book') {
+                $titulo = $_POST['titulo'];
+                $isbn = $_POST['isbn'];
+                $anio = $_POST['anio'];
+                $categoria_id = $_POST['categoria_id'] ? $_POST['categoria_id'] : null;
+                $copias = $_POST['copias'];
+                
+                $stmt = $pdo->prepare("INSERT INTO libros (titulo, isbn, anio_publicacion, categoria_id, copias_totales) VALUES (?, ?, ?, ?, ?)");
+                $stmt->execute([$titulo, $isbn, $anio, $categoria_id, $copias]);
+                header("Location: index.php?action=librarian_books");
+                exit;
+            } elseif ($_POST['action_type'] == 'create_category') {
+                $nombre = trim($_POST['nombre']);
+                if ($nombre !== '') {
+                    $stmt = $pdo->prepare("INSERT INTO categorias (nombre) VALUES (?)");
+                    $stmt->execute([$nombre]);
+                }
+                header("Location: index.php?action=librarian_books");
+                exit;
+            }
         }
 
         require_once __DIR__ . '/../views/librarian/books.php';
+    }
+
+    public function searchBooks() {
+        $this->checkLibrarianOrAdmin();
+        $pdo = getDB();
+        
+        $query = isset($_GET['q']) ? trim($_GET['q']) : '';
+        $categoria_id = isset($_GET['categoria_id']) ? trim($_GET['categoria_id']) : '';
+        
+        $sql = "SELECT l.id, l.titulo, l.isbn, l.anio_publicacion, l.copias_totales,
+                       c.nombre as categoria,
+                       (SELECT GROUP_CONCAT(a2.nombre SEPARATOR ', ') 
+                        FROM libro_autores la2 
+                        JOIN autores a2 ON la2.autor_id = a2.id 
+                        WHERE la2.libro_id = l.id) as autores,
+                       (SELECT COUNT(*) FROM prestamos p WHERE p.libro_id = l.id AND p.fecha_devuelto IS NULL) as copias_prestadas
+                FROM libros l
+                LEFT JOIN categorias c ON l.categoria_id = c.id
+                WHERE 1=1";
+        
+        $params = [];
+        
+        if ($query !== '') {
+            $sql .= " AND (l.titulo LIKE ? 
+                        OR l.isbn LIKE ? 
+                        OR c.nombre LIKE ? 
+                        OR l.id IN (
+                            SELECT la.libro_id 
+                            FROM libro_autores la 
+                            JOIN autores a ON la.autor_id = a.id 
+                            WHERE a.nombre LIKE ?
+                        ))";
+            $searchVal = "%$query%";
+            $params[] = $searchVal;
+            $params[] = $searchVal;
+            $params[] = $searchVal;
+            $params[] = $searchVal;
+        }
+        
+        if ($categoria_id !== '') {
+            $sql .= " AND l.categoria_id = ?";
+            $params[] = (int)$categoria_id;
+        }
+        
+        $sql .= " ORDER BY l.titulo ASC";
+        
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $libros = $stmt->fetchAll();
+        
+        $categorias = $pdo->query("SELECT * FROM categorias ORDER BY nombre ASC")->fetchAll();
+        
+        require_once __DIR__ . '/../views/librarian/search.php';
     }
 
     public function members() {

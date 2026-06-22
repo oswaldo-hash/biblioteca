@@ -26,6 +26,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="index.php?action=librarian_search_books">
+                            <i class="bi bi-search me-2"></i> Buscar Libros
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="index.php?action=librarian_members">
                             <i class="bi bi-person-badge me-2"></i> Miembros
                         </a>

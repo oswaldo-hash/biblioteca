@@ -13,6 +13,7 @@
                     <h6 class="sidebar-heading px-3 mt-2 mb-1 text-muted"><span>Librería</span></h6>
                     <li class="nav-item"><a class="nav-link" href="index.php?action=librarian_dashboard"><i class="bi bi-house me-2"></i> Inicio</a></li>
                     <li class="nav-item"><a class="nav-link active" href="index.php?action=librarian_books"><i class="bi bi-book me-2"></i> Libros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.php?action=librarian_search_books"><i class="bi bi-search me-2"></i> Buscar Libros</a></li>
                     <li class="nav-item"><a class="nav-link" href="index.php?action=librarian_members"><i class="bi bi-person-badge me-2"></i> Miembros</a></li>
                     <li class="nav-item"><a class="nav-link" href="index.php?action=librarian_loans"><i class="bi bi-journal-arrow-up me-2"></i> Préstamos</a></li>
                 </ul>
@@ -22,9 +23,14 @@
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 content-wrapper">
             <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
                 <h2 class="page-title mb-0 border-0">Gestión de Libros</h2>
-                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addBookModal">
-                    <i class="bi bi-plus-circle"></i> Agregar Libro
-                </button>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                        <i class="bi bi-tags"></i> Agregar Categoría
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addBookModal">
+                        <i class="bi bi-plus-circle"></i> Agregar Libro
+                    </button>
+                </div>
             </div>
 
             <div class="table-responsive bg-white p-3 rounded shadow-sm">
@@ -117,6 +123,31 @@
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             <button type="submit" class="btn btn-primary">Guardar Libro</button>
+          </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Category Modal -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content border-top border-primary border-4">
+      <div class="modal-header">
+        <h5 class="modal-title">Agregar Nueva Categoría</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="index.php?action=librarian_books" method="POST">
+          <div class="modal-body">
+              <input type="hidden" name="action_type" value="create_category">
+              <div class="mb-3">
+                  <label class="form-label">Nombre de la Categoría</label>
+                  <input type="text" name="nombre" class="form-control" required placeholder="Ej. Historia, Novela, Arte...">
+              </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            <button type="submit" class="btn btn-primary">Guardar Categoría</button>
           </div>
       </form>
     </div>

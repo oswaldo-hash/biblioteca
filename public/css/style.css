@@ -46,3 +46,104 @@ body {
 /* Utils */
 .content-wrapper { padding: 20px; }
 .page-title { color: var(--inst-blue); font-weight: 700; margin-bottom: 20px; border-bottom: 2px solid var(--inst-red); padding-bottom: 10px; display: inline-block; }
+
+/* Book Search CSS */
+.search-filter-card {
+    border-top: 4px solid var(--inst-blue) !important;
+    border-radius: 8px;
+}
+
+.search-book-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 8px;
+}
+
+.search-book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.search-book-card.available {
+    border-top: 4px solid #198754 !important;
+}
+
+.search-book-card.borrowed {
+    border-top: 4px solid #dc3545 !important;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+.status-available {
+    background-color: #e8f5e9;
+}
+
+.status-borrowed {
+    background-color: #ffebee;
+}
+
+.status-indicator-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.extra-small {
+    font-size: 0.75rem;
+}
+
+.btn-outline-info {
+    color: #0dcaf0;
+    border-color: #0dcaf0;
+}
+
+.btn-outline-info:hover {
+    color: #fff;
+    background-color: #0dcaf0;
+    border-color: #0dcaf0;
+}
+
+/* Navbar Search Styles */
+.search-nav-input-group {
+    border-radius: 50px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.15);
+    transition: background-color 0.2s ease;
+}
+
+.search-nav-input-group:focus-within {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.search-nav-input-group .form-control {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+    font-size: 0.875rem;
+}
+
+.search-nav-input-group .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-nav-input-group .btn {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    transition: color 0.2s ease;
+}
+
+.search-nav-input-group .btn:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+

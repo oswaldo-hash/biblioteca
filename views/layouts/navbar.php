@@ -7,6 +7,17 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
+            <?php if(isset($_SESSION['user_id'])): ?>
+                <form action="index.php" method="GET" class="d-flex mx-auto my-2 my-lg-0 search-nav-form" style="max-width: 400px; width: 100%;">
+                    <input type="hidden" name="action" value="librarian_search_books">
+                    <div class="input-group search-nav-input-group">
+                        <input type="text" name="q" class="form-control bg-light border-0 ps-3" placeholder="Buscar libros (título, autor, ISBN)..." value="<?= htmlspecialchars($_GET['q'] ?? '') ?>">
+                        <button class="btn btn-light border-0 px-3 text-primary" type="submit" title="Buscar libro">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            <?php endif; ?>
             <ul class="navbar-nav ms-auto">
                 <?php if(isset($_SESSION['user_id'])): ?>
                     <li class="nav-item">

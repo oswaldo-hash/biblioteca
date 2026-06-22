@@ -50,6 +50,9 @@ switch ($action) {
     case 'librarian_books':
         $librarianController->books();
         break;
+    case 'librarian_search_books':
+        $librarianController->searchBooks();
+        break;
     case 'librarian_edit_book':
         $librarianController->editBook();
         break;
